@@ -1,0 +1,44 @@
+﻿# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Data (never commit raw or processed customer data)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models and large artifacts
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Secrets and local config
+.env
+*.secret
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
