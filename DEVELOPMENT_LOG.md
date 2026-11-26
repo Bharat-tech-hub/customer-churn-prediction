@@ -32,3 +32,7 @@
 - `requirements.txt` generated from the verified environment (52 pinned lines).
 - Note: pandas 3.x changed some defaults (e.g. string dtype); check dtype handling in Milestone 3.
 - Pending: LICENSE choice, first Git commit.
+- LICENSE deferred by owner. Must be chosen and added before Milestone 18 (GitHub prep) and before the repo is promoted as a portfolio piece.
+- GitHub repo created (public, empty): https://github.com/Bharat-tech-hub/customer-churn-prediction
+- Local Git repo initialized on `main`; scaffold committed as 9c22c59.
+- Working rule 33 added by owner: every code block states where to run it (terminal and folder, file path, or notebook cell).
