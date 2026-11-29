@@ -46,3 +46,15 @@
 - Churn is a status flag (left within the last month per IBM) with no timestamps or horizon, so predictions are historical classification, not a forecast.
 
 
+
+### 2026-11-29, Milestone 3 (in progress): inspection results
+- Added src/data/inspect_dataset.py and tests/test_inspect_dataset.py (5 tests passed).
+- Shape (7043, 21). No NaN. TotalCharges stored as text with 11 blank values; 7032 parse as numbers.
+- 0 fully duplicated rows; 22 duplicated ignoring customerID. customerID: 7043 unique (identifier).
+- Target Churn: No 5174 (73.46%), Yes 1869 (26.54%). Labels consistent.
+- Target definition (proposed): Churn Yes = 1. Status flag, no horizon: historical classification, not a forecast.
+- Check results: all 11 blank TotalCharges rows have tenure == 0 and Churn == No; all tenure == 0 rows are blank.
+- 33 groups of feature-identical customers (excluding ID and label); 18 groups have conflicting Churn labels (label noise).
+- TotalCharges vs tenure*MonthlyCharges: relative gap median 0.020, 75th pct 0.042, max 0.451 (related, not identical).
+- Proposed handling (pending owner approval): blank TotalCharges -> 0.0 (assumption: not yet billed); keep near-duplicates and use a group-aware split in Milestone 8.
+- Open items: leakage review of tenure/TotalCharges (Milestone 7); use of gender/SeniorCitizen (decide in Milestone 7).
