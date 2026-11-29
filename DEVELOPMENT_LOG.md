@@ -3,7 +3,7 @@
 ## Roadmap
 - [x] 1 Environment and project init (LICENSE deferred, see entries)
 - [x] 2 Dataset selection and source verification (license unverified)
-- [ ] 3 Dataset inspection and target definition
+- [x] 3 Dataset inspection and target definition
 - [ ] 4 Validation and data-quality report
 - [ ] 5 Cleaning and preprocessing pipeline
 - [ ] 6 Exploratory data analysis
@@ -47,7 +47,7 @@
 
 
 
-### 2026-11-29, Milestone 3 (in progress): inspection results
+### 2026-11-29, Milestone 3 (complete): inspection results
 - Added src/data/inspect_dataset.py and tests/test_inspect_dataset.py (5 tests passed).
 - Shape (7043, 21). No NaN. TotalCharges stored as text with 11 blank values; 7032 parse as numbers.
 - 0 fully duplicated rows; 22 duplicated ignoring customerID. customerID: 7043 unique (identifier).
@@ -58,3 +58,13 @@
 - TotalCharges vs tenure*MonthlyCharges: relative gap median 0.020, 75th pct 0.042, max 0.451 (related, not identical).
 - Proposed handling (pending owner approval): blank TotalCharges -> 0.0 (assumption: not yet billed); keep near-duplicates and use a group-aware split in Milestone 8.
 - Open items: leakage review of tenure/TotalCharges (Milestone 7); use of gender/SeniorCitizen (decide in Milestone 7).
+
+
+### 2026-11-29, Milestone 3 closed: agreed data rules (owner approved all proposals)
+1. Target: Churn, Yes = 1 (positive class), No = 0. Status flag with no time horizon, so predictions are historical classification, not a forecast.
+2. customerID is an identifier: excluded from model features, kept as the key in prediction outputs.
+3. "No phone service" / "No internet service" are kept as valid categories for now (default; revisit in Milestone 7).
+4. gender and SeniorCitizen: kept for now; final decision in Milestone 7.
+5. Blank TotalCharges (11 rows, all tenure == 0) are set to 0.0. ASSUMPTION: not yet billed. Fixed rule, not learned from data.
+6. Near-identical customers are all kept; Milestone 8 will use a group-aware split to avoid duplicate leakage (default; confirm in Milestone 8).
+- Known data limits: 18 of 33 identical-feature groups have conflicting Churn labels (label noise); license unverified.
