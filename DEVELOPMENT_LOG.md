@@ -2,7 +2,7 @@
 
 ## Roadmap
 - [x] 1 Environment and project init (LICENSE deferred, see entries)
-- [ ] 2 Dataset selection and source verification
+- [x] 2 Dataset selection and source verification (license unverified)
 - [ ] 3 Dataset inspection and target definition
 - [ ] 4 Validation and data-quality report
 - [ ] 5 Cleaning and preprocessing pipeline
@@ -39,9 +39,10 @@
 - Milestone 1 closed with LICENSE exception.
 
 
-### 2026-11-29, Milestone 2 (dataset selected, awaiting close)
+### 2026-11-29, Milestone 2 (complete, license unverified)
 - Dataset: IBM Telco Customer Churn (21 columns), from IBM/telco-customer-churn-on-icp4d, file data/Telco-Customer-Churn.csv. Downloaded 2026-11-29 (first two attempts failed with DNS errors, third succeeded).
 - Fingerprint: shape (7043, 21), size 970457 bytes, SHA-256 16320C9C1EC72448DB59AA0A26A0B95401046BEF5D02FD3AEB906448E3055E91
 - License unverified (third-party mirrors say CC BY 4.0, not authoritative). Raw CSV is git-ignored (rule data/raw/*) and not committed.
 - Churn is a status flag (left within the last month per IBM) with no timestamps or horizon, so predictions are historical classification, not a forecast.
+
 
