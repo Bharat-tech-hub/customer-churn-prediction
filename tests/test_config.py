@@ -52,3 +52,27 @@ def test_utf8_bom_is_tolerated(tmp_path):
 def test_unknown_threshold_raises(tmp_path):
     with pytest.raises(ConfigError, match="Unknown threshold"):
         load_config(write(tmp_path, {**BASE, "thresholds": {"made_up": 1}}))
+
+
+def test_blank_fill_rules_are_parsed(tmp_path):
+    rule = {"column": "c", "value": 0, "when_column": "m", "when_equals": 0}
+    cfg = load_config(write(tmp_path, {**BASE, "blank_fill_rules": [rule]}))
+    r = cfg.blank_fill_rules[0]
+    assert (r.column, r.value, r.when_column, r.when_equals) == ("c", 0.0, "m", 0.0)
+
+
+def test_blank_fill_rule_without_condition(tmp_path):
+    cfg = load_config(write(tmp_path, {**BASE, "blank_fill_rules": [{"column": "c", "value": 1.5}]}))
+    assert cfg.blank_fill_rules[0].when_column is None
+    assert cfg.blank_fill_rules[0].value == 1.5
+
+
+def test_blank_fill_rule_missing_value_raises(tmp_path):
+    with pytest.raises(ConfigError, match="blank_fill_rules"):
+        load_config(write(tmp_path, {**BASE, "blank_fill_rules": [{"column": "c"}]}))
+
+
+def test_blank_fill_rule_half_condition_raises(tmp_path):
+    rule = {"column": "c", "value": 0, "when_column": "m"}
+    with pytest.raises(ConfigError, match="together"):
+        load_config(write(tmp_path, {**BASE, "blank_fill_rules": [rule]}))

@@ -26,6 +26,20 @@ class ConfigError(ValueError):
 
 
 @dataclass(frozen=True)
+class BlankFillRule:
+    """Fixed rule: blank values in `column` become `value`.
+
+    If when_column is set, the rule applies only to rows where that column equals
+    when_equals. Blanks that do not match stay missing and are imputed later.
+    """
+
+    column: str
+    value: float
+    when_column: str | None = None
+    when_equals: float | None = None
+
+
+@dataclass(frozen=True)
 class DatasetConfig:
     """Dataset-specific rules. Column names here are data, not code."""
 
@@ -37,6 +51,35 @@ class DatasetConfig:
     non_negative_columns: tuple[str, ...] = ()
     leakage_suspects: tuple[str, ...] = ()
     thresholds: dict[str, float] = field(default_factory=lambda: dict(DEFAULT_THRESHOLDS))
+    blank_fill_rules: tuple[BlankFillRule, ...] = ()
+
+
+def _parse_rules(raw_rules: object) -> tuple[BlankFillRule, ...]:
+    """Parse the blank_fill_rules list with specific errors."""
+    if not isinstance(raw_rules, list):
+        raise ConfigError("blank_fill_rules must be a list.")
+    rules: list[BlankFillRule] = []
+    for entry in raw_rules:
+        if not isinstance(entry, dict) or "column" not in entry or "value" not in entry:
+            raise ConfigError(
+                "Invalid blank_fill_rules entry: each rule needs 'column' and 'value'."
+            )
+        when_column = entry.get("when_column")
+        when_equals = entry.get("when_equals")
+        if (when_column is None) != (when_equals is None):
+            raise ConfigError("when_column and when_equals must be given together.")
+        try:
+            value = float(entry["value"])
+            equals = None if when_equals is None else float(when_equals)
+        except (TypeError, ValueError) as exc:
+            raise ConfigError(f"Invalid blank_fill_rules entry: {exc}") from exc
+        rules.append(BlankFillRule(
+            str(entry["column"]),
+            value,
+            None if when_column is None else str(when_column),
+            equals,
+        ))
+    return tuple(rules)
 
 
 def load_config(path: str | Path) -> DatasetConfig:
@@ -70,4 +113,5 @@ def load_config(path: str | Path) -> DatasetConfig:
         non_negative_columns=tuple(raw.get("non_negative_columns", [])),
         leakage_suspects=tuple(raw.get("leakage_suspects", [])),
         thresholds=thresholds,
+        blank_fill_rules=_parse_rules(raw.get("blank_fill_rules", [])),
     )

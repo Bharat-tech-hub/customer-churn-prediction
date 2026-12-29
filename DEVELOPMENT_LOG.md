@@ -84,3 +84,9 @@
 - Demo on a deliberately broken copy (outside the repo): BLOCKING=2 (missing tenure column, 2 negative MonthlyCharges), WARNING=2 (unseen Contract level in 3 rows, 11 blank TotalCharges), exit code 2.
 - Design commitments for Milestone 5: unseen categories are warnings, so the encoder must ignore them rather than crash. Blank TotalCharges is set to 0.0 by a fixed rule (agreed assumption), not learned.
 - Known cosmetic shortcut: the prediction CLI rewrites "TRAINING" to "PREDICTION" in the summary text. Display only.
+
+### 2026-12-29, Milestone 5 (in progress): step 1, deterministic cleaning
+- Added src/data/cleaning.py (clean_frame, stateless DataCleaner, prepare_training_xy, select_features) and blank_fill_rules in the config. 77 tests passing.
+- Refinement of the approved rule: blank TotalCharges becomes 0.0 only when tenure == 0 (same result on this data: 11 rows, all tenure == 0). Blanks that do not match stay missing and are imputed later, on the training split only.
+- Real-data run: 7043 rows, 19 features, no other blanks or invalid numbers, target counts {0: 5174, 1: 1869}, cleaned file written to data/processed/ (git-ignored). Raw file hash unchanged.
+- Cleaning logs counts only, never customer values.
