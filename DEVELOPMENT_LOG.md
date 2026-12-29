@@ -68,3 +68,9 @@
 5. Blank TotalCharges (11 rows, all tenure == 0) are set to 0.0. ASSUMPTION: not yet billed. Fixed rule, not learned from data.
 6. Near-identical customers are all kept; Milestone 8 will use a group-aware split to avoid duplicate leakage (default; confirm in Milestone 8).
 - Known data limits: 18 of 33 identical-feature groups have conflicting Churn labels (label noise); license unverified.
+
+### 2026-12-29, Milestone 4 (in progress): training-data validation
+- Added config/dataset_config.json, src/utils/config.py, src/data/validation.py and tests (BLOCKING vs WARNING findings; assert_trainable gate).
+- Real-data result: BLOCKING=0, WARNING=5 after fixing a false positive (TotalCharges flagged high_cardinality because it is stored as text; numeric-like text columns are now skipped). Training allowed. 31 tests passing.
+- Warnings: class_imbalance (26.54%), blank_values and numeric_stored_as_text (TotalCharges, 11 blank), feature_identical_rows (33 groups), conflicting_labels (18 groups).
+- Remaining for Milestone 4: schema-based checks for prediction data (missing columns, unseen categories) and a data-quality summary.

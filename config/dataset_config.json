@@ -1,0 +1,18 @@
+﻿{
+  "dataset_name": "IBM Telco Customer Churn (21 columns)",
+  "target": "Churn",
+  "positive_label": "Yes",
+  "negative_label": "No",
+  "id_columns": ["customerID"],
+  "non_negative_columns": ["tenure", "MonthlyCharges", "TotalCharges"],
+  "leakage_suspects": [],
+  "thresholds": {
+    "id_unique_ratio": 0.95,
+    "max_missing_ratio": 0.5,
+    "max_cardinality": 50,
+    "imbalance_warn_below": 0.30,
+    "min_minority_count": 50,
+    "leakage_max_levels": 20,
+    "leakage_min_level_size": 5
+  }
+}
