@@ -4,7 +4,7 @@
 - [x] 1 Environment and project init (LICENSE deferred, see entries)
 - [x] 2 Dataset selection and source verification (license unverified)
 - [x] 3 Dataset inspection and target definition
-- [ ] 4 Validation and data-quality report
+- [x] 4 Validation and data-quality report
 - [ ] 5 Cleaning and preprocessing pipeline
 - [ ] 6 Exploratory data analysis
 - [ ] 7 Feature engineering and leakage review
@@ -69,8 +69,18 @@
 6. Near-identical customers are all kept; Milestone 8 will use a group-aware split to avoid duplicate leakage (default; confirm in Milestone 8).
 - Known data limits: 18 of 33 identical-feature groups have conflicting Churn labels (label noise); license unverified.
 
-### 2026-12-29, Milestone 4 (in progress): training-data validation
+### 2026-12-29, Milestone 4 (complete): training-data validation
 - Added config/dataset_config.json, src/utils/config.py, src/data/validation.py and tests (BLOCKING vs WARNING findings; assert_trainable gate).
 - Real-data result: BLOCKING=0, WARNING=5 after fixing a false positive (TotalCharges flagged high_cardinality because it is stored as text; numeric-like text columns are now skipped). Training allowed. 31 tests passing.
 - Warnings: class_imbalance (26.54%), blank_values and numeric_stored_as_text (TotalCharges, 11 blank), feature_identical_rows (33 groups), conflicting_labels (18 groups).
 - Remaining for Milestone 4: schema-based checks for prediction data (missing columns, unseen categories) and a data-quality summary.
+
+
+### 2026-12-29, Milestone 4 closed: prediction-data validation, schema and quality summary
+- Added src/data/schema.py (FeatureSchema built from training data, saved as JSON: column names and category levels only), src/data/prediction_validation.py and src/data/quality_summary.py, with tests. 58 tests passing.
+- Schema from real data: 19 features (4 numeric: SeniorCitizen, tenure, MonthlyCharges, TotalCharges; 15 categorical). customerID is an ID and Churn is the target; neither is a feature.
+- Raw file validated as prediction data: BLOCKING=0, WARNING=2 (target column present and ignored; 11 blank TotalCharges).
+- Per-column summary: only TotalCharges has blanks (11, 0.16%); no NaN anywhere.
+- Demo on a deliberately broken copy (outside the repo): BLOCKING=2 (missing tenure column, 2 negative MonthlyCharges), WARNING=2 (unseen Contract level in 3 rows, 11 blank TotalCharges), exit code 2.
+- Design commitments for Milestone 5: unseen categories are warnings, so the encoder must ignore them rather than crash. Blank TotalCharges is set to 0.0 by a fixed rule (agreed assumption), not learned.
+- Known cosmetic shortcut: the prediction CLI rewrites "TRAINING" to "PREDICTION" in the summary text. Display only.
