@@ -107,3 +107,5 @@
 - Next: notebooks/02_eda.ipynb with charts (needs ipykernel approval).
 
 - Dependency added with owner approval: ipykernel (for the EDA notebook). Installed: ipykernel 7.4.0, IPython 9.19.1, jupyter_client 8.10.0. Dry run first showed 22 packages, all wheels, no conflicts. Full test suite re-run after install: 105 passed in 4.25s. requirements.txt re-pinned from the working environment.
+
+- Dependency added with owner approval: ipykernel (for the EDA notebook). Installed: ipykernel 7.4.0, IPython 9.19.1, jupyter_client 8.10.0. Dry run first showed 22 packages, all wheels, no conflicts. Full test suite re-run after install: 105 passed in 3.96s. requirements.txt re-pinned from the working environment.
