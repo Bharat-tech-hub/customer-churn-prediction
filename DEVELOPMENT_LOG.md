@@ -105,3 +105,5 @@
 - Highest observed churn segments: Electronic check 45.29, Month-to-month 42.71, Fiber optic 41.89, no OnlineSecurity 41.77, SeniorCitizen 41.68, no TechSupport 41.64 percent. Lowest: Two year contract 2.83, no internet service 7.40 percent.
 - Notes: TotalCharges mostly tracks tenure (review in Milestone 7). The six No internet service levels describe the same 1526 customers (redundant, candidate to collapse). Segments overlap, so rankings are not independent.
 - Next: notebooks/02_eda.ipynb with charts (needs ipykernel approval).
+
+- Dependency added with owner approval: ipykernel (for the EDA notebook). Installed: ipykernel 7.4.0, IPython 9.19.1, jupyter_client 8.10.0. Dry run first showed 22 packages, all wheels, no conflicts. Full test suite re-run after install: 105 passed in 4.25s. requirements.txt re-pinned from the working environment.
