@@ -98,3 +98,10 @@
 - Smoke check on real data (throwaway stratified 80/20, seed 42, NOT the project split): 5634 train / 1409 held-out rows, churn share 0.2654 in both, 45 output columns (4 numeric + 41 encoded), 0 NaN cells, scaler fit on train only (train means 0.0, held-out means about -0.016 to -0.043), unseen category encodes as all zeros.
 - Not saved yet: persisting the fitted pipeline with metadata is Milestone 15.
 - Open: the project split must be group-aware for the 33 feature-identical groups (Milestone 8); gender/SeniorCitizen decision and TotalCharges/tenure leakage review (Milestone 7).
+
+### 2026-12-30, Milestone 6 (in progress): step 1, EDA helpers and terminal report
+- Added src/analytics/eda.py (wilson_interval, churn_rate_by_category, churn_rate_by_bins, churn_rate_by_columns, numeric_summary_by_target, quantile_edges, build_eda_frame, terminal report) and tests/test_eda.py. Test result: 105 passed in 4.37s
+- Observed (descriptive, one snapshot, no causes): 7043 customers, 1869 churned, 26.54 percent. Churned customers have lower tenure (mean 17.98 vs 37.57) and higher MonthlyCharges (74.44 vs 61.27). Churn by tenure quartile: 49.78, 28.34, 18.85, 7.75 percent. By MonthlyCharges quartile: 11.24, 24.58, 37.51, 32.88 percent (not monotonic).
+- Highest observed churn segments: Electronic check 45.29, Month-to-month 42.71, Fiber optic 41.89, no OnlineSecurity 41.77, SeniorCitizen 41.68, no TechSupport 41.64 percent. Lowest: Two year contract 2.83, no internet service 7.40 percent.
+- Notes: TotalCharges mostly tracks tenure (review in Milestone 7). The six No internet service levels describe the same 1526 customers (redundant, candidate to collapse). Segments overlap, so rankings are not independent.
+- Next: notebooks/02_eda.ipynb with charts (needs ipykernel approval).
