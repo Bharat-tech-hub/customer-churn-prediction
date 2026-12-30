@@ -5,7 +5,7 @@
 - [x] 2 Dataset selection and source verification (license unverified)
 - [x] 3 Dataset inspection and target definition
 - [x] 4 Validation and data-quality report
-- [ ] 5 Cleaning and preprocessing pipeline
+- [x] 5 Cleaning and preprocessing pipeline
 - [ ] 6 Exploratory data analysis
 - [ ] 7 Feature engineering and leakage review
 - [ ] 8 Baseline model and split strategy
@@ -85,8 +85,16 @@
 - Design commitments for Milestone 5: unseen categories are warnings, so the encoder must ignore them rather than crash. Blank TotalCharges is set to 0.0 by a fixed rule (agreed assumption), not learned.
 - Known cosmetic shortcut: the prediction CLI rewrites "TRAINING" to "PREDICTION" in the summary text. Display only.
 
-### 2026-12-29, Milestone 5 (in progress): step 1, deterministic cleaning
+### 2026-12-29, Milestone 5 (complete): step 1, deterministic cleaning
 - Added src/data/cleaning.py (clean_frame, stateless DataCleaner, prepare_training_xy, select_features) and blank_fill_rules in the config. 77 tests passing.
 - Refinement of the approved rule: blank TotalCharges becomes 0.0 only when tenure == 0 (same result on this data: 11 rows, all tenure == 0). Blanks that do not match stay missing and are imputed later, on the training split only.
 - Real-data run: 7043 rows, 19 features, no other blanks or invalid numbers, target counts {0: 5174, 1: 1869}, cleaned file written to data/processed/ (git-ignored). Raw file hash unchanged.
 - Cleaning logs counts only, never customer values.
+
+
+### 2026-12-30, Milestone 5 closed: step 2, learned preprocessing pipeline
+- Added src/features/preprocessing.py (build_preprocessor, feature_names, transform_to_frame, smoke-check CLI) and tests/test_preprocessing.py. 89 tests passing.
+- Pipeline: DataCleaner (fixed rules) then ColumnTransformer: numeric = median imputation (keep_empty_features) + StandardScaler; categorical = OneHotEncoder(handle_unknown="ignore", dense). Unfitted until fit() is called; no target needed to fit or transform.
+- Smoke check on real data (throwaway stratified 80/20, seed 42, NOT the project split): 5634 train / 1409 held-out rows, churn share 0.2654 in both, 45 output columns (4 numeric + 41 encoded), 0 NaN cells, scaler fit on train only (train means 0.0, held-out means about -0.016 to -0.043), unseen category encodes as all zeros.
+- Not saved yet: persisting the fitted pipeline with metadata is Milestone 15.
+- Open: the project split must be group-aware for the 33 feature-identical groups (Milestone 8); gender/SeniorCitizen decision and TotalCharges/tenure leakage review (Milestone 7).
